@@ -89,6 +89,16 @@ One trap worth knowing if you hack on this: Streamlit runs `st.html` through DOM
 
 The theme (dark base, purple primary, Inter, round everything, purple/cyan/pink chart palette) is applied to any theme option you haven't set yourself. With plain `streamlit run`, the first page load reruns once so the theme sticks. `slopstreamlit run` avoids that.
 
+If an existing app's `.streamlit/config.toml` has its own theme, that theme wins by default. To slop it anyway, put this at the top of the main script (or set `SLOP_FORCE_THEME=1`):
+
+```python
+import slopstreamlit
+
+slopstreamlit.force_theme()
+```
+
+The rest of the app can keep `import streamlit as st`: importing slopstreamlit once patches Streamlit itself, so every page gets the slop.
+
 Caveats:
 
 - It targets Streamlit's `data-testid` selectors. Tested against Streamlit 1.52 and 1.67, including headless-Chrome screenshots of the showcase at every level. Requires Streamlit ≥ 1.52.

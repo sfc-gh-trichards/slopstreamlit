@@ -53,6 +53,10 @@ def _env_enabled() -> bool:
     return os.environ.get("SLOP", "1").strip().lower() not in _OFF_VALUES
 
 
+def _env_force_theme() -> bool:
+    return os.environ.get("SLOP_FORCE_THEME", "0").strip().lower() not in _OFF_VALUES
+
+
 def _env_level() -> str:
     level = os.environ.get("SLOP_LEVEL", "vibecoded").strip().lower()
     return level if level in LEVELS else "vibecoded"
@@ -242,16 +246,30 @@ def ensure_injected() -> None:
         dg.html(js_for(s.level), unsafe_allow_javascript=True)
 
 
-def apply_theme(force: bool = False, rerun: bool = True) -> bool:
-    """Set the slop theme for every theme option the user hasn't configured."""
+def apply_theme(force: bool | None = None, rerun: bool = True) -> bool:
+    """Set the slop theme for every theme option the user hasn't configured.
+
+    With ``force`` (or ``SLOP_FORCE_THEME=1``) the user's own theme loses: slop values win,
+    and every other theme option they set (sidebar colors, ``base``...) goes back to its default.
+    """
     global _theme_rerun_pending
-    _config.get_config_options()
+    if force is None:
+        force = _env_force_theme()
+    options = _config.get_config_options()
     changed = False
     for key, value in THEME.items():
         if force or _config.get_where_defined(key) in ("<default>", "slopstreamlit"):
             if _config.get_where_defined(key) != "slopstreamlit":
                 changed = True
             _config._set_option(key, value, "slopstreamlit")
+    if force:
+        for key, option in options.items():
+            # fontFaces only registers fonts, so the user's can stay.
+            if not key.startswith("theme.") or key in THEME or key == "theme.fontFaces":
+                continue
+            if _config.get_where_defined(key) not in ("<default>", "slopstreamlit"):
+                changed = True
+                _config._set_option(key, option.default_val, "slopstreamlit")
     if changed and rerun:
         _theme_rerun_pending = True
     return changed

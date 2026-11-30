@@ -55,6 +55,15 @@ def disable() -> None:
     _engine.settings().enabled = False
 
 
+def force_theme() -> None:
+    """Override the app's own ``[theme]`` config with the slop theme (same as ``SLOP_FORCE_THEME=1``).
+
+    Normally slopstreamlit only fills in theme options you haven't set. Call this once, at the
+    top of the main script, when an existing app's ``.streamlit/config.toml`` theme is in the way.
+    """
+    _engine.apply_theme(force=True)
+
+
 def patch() -> None:
     _patch.patch()
     _st.set_page_config = set_page_config

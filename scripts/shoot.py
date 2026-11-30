@@ -1,6 +1,7 @@
 """Render a slopstreamlit app in headless Chrome and screenshot it.
 
     uv run python scripts/shoot.py src/slopstreamlit/hello/app.py --out shots/hello
+    uv run python scripts/shoot.py --url http://localhost:8501 --out shots/mine   # an app that's already running
 """
 
 from __future__ import annotations
@@ -65,7 +66,8 @@ def shoot_scrolled(page, prefix: str, limit: int = 12) -> list[str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("script")
+    ap.add_argument("script", nargs="?")
+    ap.add_argument("--url", default=None, help="shoot an app that's already running instead of starting one")
     ap.add_argument("--out", default="shots/app")
     ap.add_argument("--width", type=int, default=1440)
     ap.add_argument("--height", type=int, default=900)
@@ -73,22 +75,28 @@ def main() -> int:
     ap.add_argument("--level", default=None)
     ap.add_argument("--wait", type=float, default=4.0)
     args = ap.parse_args()
+    if not args.script and not args.url:
+        ap.error("give a script or --url")
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    port = free_port()
-    env = dict(os.environ)
-    if args.level == "off":
-        env["SLOP"] = "0"
-    elif args.level:
-        env["SLOP_LEVEL"] = args.level
-    cmd = [
-        sys.executable, "-m", "slopstreamlit.cli", "run", args.script,
-        "--server.headless=true", f"--server.port={port}", "--browser.gatherUsageStats=false",
-    ]
-    proc = subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-    try:
+    proc = None
+    if args.url:
+        url = args.url
+    else:
+        port = free_port()
         url = f"http://localhost:{port}/"
+        env = dict(os.environ)
+        if args.level == "off":
+            env["SLOP"] = "0"
+        elif args.level:
+            env["SLOP_LEVEL"] = args.level
+        cmd = [
+            sys.executable, "-m", "slopstreamlit.cli", "run", args.script,
+            "--server.headless=true", f"--server.port={port}", "--browser.gatherUsageStats=false",
+        ]
+        proc = subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    try:
         with sync_playwright() as p:
             browser = p.chromium.launch(channel="chrome", headless=True)
             page = browser.new_page(viewport={"width": args.width, "height": args.height}, device_scale_factor=1)
@@ -122,11 +130,12 @@ def main() -> int:
             print(json.dumps(info, indent=2))
             browser.close()
     finally:
-        proc.terminate()
-        try:
-            proc.wait(timeout=5)
-        except subprocess.TimeoutExpired:
-            proc.kill()
+        if proc is not None:
+            proc.terminate()
+            try:
+                proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                proc.kill()
     return 0
 
 

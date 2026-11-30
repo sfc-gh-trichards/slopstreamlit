@@ -57,3 +57,28 @@ def test_fmt_big():
     assert T.fmt_big(14_800_000) == "14.8M"
     assert T.fmt_big(847_000) == "847.0K"
     assert T.fmt_big(12) == "12"
+
+
+def test_force_theme_beats_user_theme():
+    from streamlit import config
+
+    from slopstreamlit import _engine
+
+    config.get_config_options()
+    keys = ("theme.primaryColor", "theme.base", "theme.sidebar.backgroundColor")
+    saved = {k: (config.get_option(k), config.get_where_defined(k)) for k in keys}
+    try:
+        config._set_option("theme.primaryColor", "#29B5E8", "config.toml")
+        config._set_option("theme.base", "light", "config.toml")
+        config._set_option("theme.sidebar.backgroundColor", "#11567F", "config.toml")
+
+        _engine.apply_theme(force=False, rerun=False)
+        assert config.get_option("theme.primaryColor") == "#29B5E8"
+
+        assert _engine.apply_theme(force=True, rerun=False)
+        assert config.get_option("theme.primaryColor") == _engine.THEME["theme.primaryColor"]
+        assert config.get_option("theme.base") == "dark"
+        assert config.get_option("theme.sidebar.backgroundColor") is None
+    finally:
+        for k, (value, where) in saved.items():
+            config._set_option(k, value, where)

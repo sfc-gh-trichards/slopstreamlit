@@ -1,0 +1,18 @@
+/* 🧠 agi: CRITICAL SLOP OVERDRIVE (Slopstrap level 4) plus the page achieving sentience */
+
+@keyframes slop-st-breathe { 50% { transform: scale(1.004) rotate(0.12deg); } }
+@keyframes slop-st-wobble { 25% { transform: rotate(-1deg); } 75% { transform: rotate(1deg); } }
+@keyframes slop-st-float { 50% { transform: translateY(-5px); } }
+
+[data-testid="stMainBlockContainer"],
+[data-testid="stSidebarContent"] {
+  animation: slop-hue-spin 18s linear infinite, slop-st-breathe 7s ease-in-out infinite;
+}
+
+[data-testid="stHeading"] h1 { animation: slop-st-wobble 3s ease-in-out infinite; }
+
+[data-slop-card] { animation: slop-rotate-beam 4s linear infinite, slop-st-float 6s ease-in-out infinite; }
+[data-slop-accent="1"], [data-slop-accent="3"], [data-slop-accent="5"] { animation-delay: 0s, -3s; }
+
+body { background-size: 24px 24px !important; }
+.slop-orb-layer { animation: slop-hue-spin 12s linear infinite; }

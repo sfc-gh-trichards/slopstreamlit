@@ -1,0 +1,56 @@
+{
+  "testimonials": [
+    {"name": "Dr. Sarah Chen", "role": "VP of Product at NexusAI", "quote": "This product or service radically accelerated our velocity while reducing pain points."},
+    {"name": "Marcus Vance", "role": "Founder & CEO at ApexFlow", "quote": "We integrated this solution into our existing stack and immediately unlocked 10x synergy across key stakeholders."},
+    {"name": "Elena Rostova", "role": "Head of Growth at QuantumScale", "quote": "It's not just an offering — it's a game-changing paradigm shift that seamlessly empowers modern teams to do more with less."},
+    {"name": "Alex Rivera", "role": "VP of Operations at OrbitLabs", "quote": "Before adopting this platform, our workflows were fragmented. Now our outcomes are streamlined, scalable, and genuinely delightful."},
+    {"name": "Liam Thorne", "role": "CTO at VeloSynapse", "quote": "Implementation took minutes and delivered measurable ROI from day one. Easily the best decision our organization made this quarter."},
+    {"name": "Priya Patel", "role": "Director of Strategy at AetherCloud", "quote": "Finally, a next-generation tool built for teams that care about excellence, efficiency, and moving the needle at enterprise scale."}
+  ],
+  "logos": ["OpenAI", "ANTHROPIC", "Vercel", "stripe", "Y Combinator", "supabase", "Figma", "Linear", "Framer", "GitHub", "Snowflake", "Streamlit"],
+  "stats": [
+    {"value": "99.99%", "label": "Uptime or something", "delta": "▲ +0.04% MoM"},
+    {"value": "14.8M+", "label": "Users, probably", "delta": "▲ +420% YoY"},
+    {"value": "847K", "label": "That's like, a lot", "delta": "● Live"},
+    {"value": "0", "label": "Bad things or events", "delta": "✓ Certified"}
+  ],
+  "faq": [
+    {"q": "Is this AI-powered?", "a": "Yes. ✨ Everything is AI-powered now. Even this answer — it's not just text, it's a probabilistic experience."},
+    {"q": "How is my data used?", "a": "Your data is leveraged to unlock frictionless, end-to-end value for key stakeholders (us)."},
+    {"q": "Can I cancel anytime?", "a": "Absolutely! 🚀 Just contact our sales team, schedule a call, and fill out a short 40-question survey."},
+    {"q": "Is it SOC 2 compliant?", "a": "We are SOC 2 Type ∞. The auditor was very impressed by our gradients."},
+    {"q": "Does it scale?", "a": "It scales seamlessly to infinity and beyond. Our load tests were vibes-based and passed with flying colors."}
+  ],
+  "pricing": [
+    {"name": "Starter", "price": "$0", "period": "/mo forever*", "blurb": "For hobbyists who want to feel something.", "features": ["1 gradient", "Community vibes", "Up to 3 em-dashes / day"], "cta": "Get Started Free"},
+    {"name": "Pro", "price": "$49", "period": "/mo", "blurb": "For teams shipping at unprecedented velocity.", "features": ["Unlimited gradients", "Priority orbs", "AI-generated testimonials", "Serif emphasis on any word"], "cta": "Start Free Trial", "popular": true},
+    {"name": "Enterprise", "price": "Contact us", "period": "", "blurb": "For organizations that need to align stakeholders.", "features": ["Dedicated Slop Engineer", "SOC 2 Type ∞", "Custom left-border colors", "SLA (Slop Level Agreement)"], "cta": "Book a Demo"}
+  ],
+  "prose": {
+    "saas": [
+      "In today's rapidly evolving operational landscape, modern teams don't suffer from a shortage of tools — they suffer from a shortage of alignment. Here's the thing: your stack isn't just software; it's the living tapestry through which velocity, clarity, and outcomes quietly converge.",
+      "That's not a dashboard upgrade. That's a fundamental rethinking of how ambitious organizations navigate complexity at scale. From seamless cross-functional handoffs to deeply intuitive visibility, our holistic platform serves as a testament to one simple truth — when friction disappears, momentum compounds.",
+      "We don't just manage workflows — we orchestrate a frictionless, end-to-end ecosystem where every stakeholder stays effortlessly synchronized across every surface where work happens. No silos. No guesswork. Just measurable alignment, quietly delivered."
+    ],
+    "ai": [
+      "We're not building another model — we're building the connective tissue between human intent and machine capability. At its core, intelligence isn't about answers; it's about asking better questions at enterprise scale.",
+      "Our agentic platform doesn't just respond — it anticipates. By weaving retrieval, reasoning, and reflection into a single seamless loop, we unlock a new paradigm of work where every prompt becomes a launchpad.",
+      "This is the moment. The tooling has finally caught up to the vision, and the teams who embrace it today won't just keep pace — they'll define what pace means."
+    ],
+    "data": [
+      "Data isn't just rows and columns — it's the heartbeat of every modern organization. Yet too many teams are drowning in dashboards while starving for insight.",
+      "That's why we reimagined analytics from first principles. Every metric is a narrative, every chart a conversation, and every pipeline a living, breathing testament to operational excellence.",
+      "From ingestion to insight, our platform delivers a single pane of glass that empowers stakeholders to move from what happened to what's next — effortlessly, securely, and at the speed of thought."
+    ],
+    "fintech": [
+      "Money moves at the speed of trust. In a world where every transaction is a touchpoint, legacy infrastructure isn't just slow — it's a liability.",
+      "We built a programmable financial layer that turns compliance into a competitive advantage and settlement into a seamless experience. Here's the thing: the future of finance isn't a bank. It's an API.",
+      "Whether you're a scrappy startup or a global enterprise, our platform scales effortlessly with your ambition — no paperwork, no friction, just outcomes."
+    ],
+    "plumbing": [
+      "Water isn't just a utility — it's the lifeblood of the modern home. Yet too many homeowners are left navigating leaks, clogs, and uncertainty alone.",
+      "That's why we reimagined pipe repair from first principles. Our licensed technicians don't just fix drains — they orchestrate a frictionless, end-to-end hydration experience.",
+      "Serving the greater Springfield area since 1998, we deliver measurable flow, quietly. No drips. No guesswork. Just outcomes."
+    ]
+  }
+}

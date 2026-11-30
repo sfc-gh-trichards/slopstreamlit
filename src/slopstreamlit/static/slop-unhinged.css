@@ -1,0 +1,54 @@
+/* ✨ unhinged: when one gradient is never enough */
+
+[data-testid="stHeading"] h1 [data-heading-text],
+[data-testid="stHeading"] h1:not(:has([data-heading-text])),
+.slop-st-hero .slop-text-gradient {
+  background: var(--slop-gradient-rainbow) !important;
+  background-size: 260% auto !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  animation: slop-gradient-shift 4s linear infinite;
+}
+
+[data-slop-card],
+[data-testid="stAlertContainer"] {
+  background:
+    linear-gradient(rgba(11, 17, 32, 0.94), rgba(11, 17, 32, 0.94)) padding-box,
+    conic-gradient(from var(--slop-angle), transparent 15%, #6366f1 35%, #a855f7 50%, #06b6d4 65%, transparent 85%) border-box !important;
+  border: 2px solid transparent !important;
+  border-left: var(--slop-border-width) solid var(--slop-accent, #a855f7) !important;
+  animation: slop-rotate-beam 4s linear infinite;
+}
+
+.stApp [data-testid^="stBaseButton-"]:is([kind="secondary"], [kind="secondaryFormSubmit"]) {
+  background:
+    linear-gradient(#0f172a, #0f172a) padding-box,
+    conic-gradient(from var(--slop-angle), #6366f1, #a855f7, #ec4899, #f59e0b, #10b981, #06b6d4, #6366f1) border-box !important;
+  border: 2px solid transparent !important;
+  color: #ffffff !important;
+  animation: slop-rotate-beam 3.5s linear infinite;
+}
+
+.stMarkdown strong {
+  background: var(--slop-gradient-rainbow);
+  background-size: 260% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: slop-gradient-shift 4s linear infinite;
+}
+
+[data-slop-card] { border-left-style: solid; }
+[data-slop-card][data-slop-accent="1"]::after,
+[data-slop-card][data-slop-accent="4"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--slop-border-width);
+  background: linear-gradient(180deg, #ec4899, #a855f7, #6366f1, #06b6d4, #10b981, #f59e0b, #ec4899);
+  background-size: 100% 300%;
+  animation: slop-vertical-rainbow 3s linear infinite;
+  box-shadow: 0 0 14px rgba(168, 85, 247, 0.7);
+}

@@ -82,6 +82,13 @@ html[data-slop-chrome="on"] .stApp {
   border-bottom: 1px solid var(--slop-border);
 }
 
+/* The slop header is always opaque and branded, but some layouts (st.navigation in the sidebar,
+   minimal toolbar) give the page only ~2rem of top padding, which tucks the first heading under
+   it. Reserve the header's height plus breathing room, like Streamlit's default layout does. */
+html[data-slop-chrome="on"] [data-testid="stMainBlockContainer"] {
+  padding-top: 6rem !important;
+}
+
 .slop-st-brand {
   position: absolute;
   left: 1.25rem;
@@ -474,10 +481,13 @@ hr, [data-testid="stDivider"] hr {
 
 [data-testid="stTabs"] [role="tablist"] {
   display: inline-flex !important;
-  flex-wrap: wrap;
-  gap: 0.35rem;
+  flex-wrap: nowrap;
+  gap: 0.25rem;
   width: fit-content;
-  padding: 0.35rem;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0.3rem;
   border-radius: 0.85rem;
   background: rgba(15, 23, 42, 0.85);
   border: 1px solid var(--slop-border);
@@ -485,11 +495,12 @@ hr, [data-testid="stDivider"] hr {
 }
 
 [data-testid="stTab"] {
-  padding: 0.5rem 1rem !important;
+  flex: 0 0 auto;
+  padding: 0.45rem 0.8rem !important;
   border-radius: 0.6rem !important;
   transition: all 0.2s ease;
 }
-[data-testid="stTab"] p { color: var(--slop-text-muted) !important; font-weight: 600 !important; font-size: 0.85rem !important; }
+[data-testid="stTab"] p { color: var(--slop-text-muted) !important; font-weight: 600 !important; font-size: 0.82rem !important; white-space: nowrap; }
 [data-testid="stTab"]:hover { background: rgba(168, 85, 247, 0.2); }
 [data-testid="stTab"]:hover p { color: #ffffff !important; }
 [data-testid="stTab"][aria-selected="true"] {
@@ -501,6 +512,10 @@ hr, [data-testid="stDivider"] hr {
 [data-testid="stTabs"] [role="tablist"]::after,
 [data-testid="stTabs"] [data-baseweb="tab-highlight"],
 [data-testid="stTabs"] [data-baseweb="tab-border"] { display: none !important; }
+
+/* Plotly paints its own paper/plot background; let the card's glass show through instead. */
+.stPlotlyChart .main-svg { background: transparent !important; }
+.stPlotlyChart .main-svg rect.bg { fill: transparent !important; }
 
 /* ---------- inputs -> slop-ai-bar ---------- */
 

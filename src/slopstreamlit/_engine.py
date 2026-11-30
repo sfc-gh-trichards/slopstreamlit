@@ -103,7 +103,9 @@ _fallback_settings = Settings()
 
 _reentry: contextvars.ContextVar[bool] = contextvars.ContextVar("slop_reentry", default=False)
 
-_theme_rerun_pending = False
+# Sessions that were already open when the theme changed: their NewSession message carried the
+# old theme, so each needs one rerun. Sessions that start later get the new theme for free.
+_theme_rerun_sessions: set[str] = set()
 
 
 _SETTINGS_KEY = "$$STREAMLIT_INTERNAL_KEY_slopstreamlit_settings"
@@ -219,7 +221,6 @@ def _event_dg():
 
 
 def ensure_injected() -> None:
-    global _theme_rerun_pending
     if in_raw():
         return
     ctx = get_script_run_ctx()
@@ -232,8 +233,8 @@ def ensure_injected() -> None:
     s = settings()
     if not s.enabled or ctx.fragment_ids_this_run:
         return
-    if _theme_rerun_pending:
-        _theme_rerun_pending = False
+    if ctx.session_id in _theme_rerun_sessions:
+        _theme_rerun_sessions.discard(ctx.session_id)
         from streamlit import runtime
 
         if runtime.exists():
@@ -252,7 +253,6 @@ def apply_theme(force: bool | None = None, rerun: bool = True) -> bool:
     With ``force`` (or ``SLOP_FORCE_THEME=1``) the user's own theme loses: slop values win,
     and every other theme option they set (sidebar colors, ``base``...) goes back to its default.
     """
-    global _theme_rerun_pending
     if force is None:
         force = _env_force_theme()
     options = _config.get_config_options()
@@ -271,8 +271,23 @@ def apply_theme(force: bool | None = None, rerun: bool = True) -> bool:
                 changed = True
                 _config._set_option(key, option.default_val, "slopstreamlit")
     if changed and rerun:
-        _theme_rerun_pending = True
+        _theme_rerun_sessions.update(_open_session_ids())
     return changed
+
+
+def _open_session_ids() -> set[str]:
+    ids: set[str] = set()
+    ctx = get_script_run_ctx()
+    if ctx is not None:
+        ids.add(ctx.session_id)
+    try:
+        from streamlit.runtime import Runtime
+
+        if Runtime.exists():
+            ids.update(info.session.id for info in Runtime.instance()._session_mgr.list_sessions())
+    except Exception:  # private API; the current session alone is still better than nothing
+        pass
+    return ids
 
 
 def apply_theme_on_config_parse() -> None:

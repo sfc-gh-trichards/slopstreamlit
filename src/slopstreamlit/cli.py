@@ -29,7 +29,7 @@ def _streamlit_run(script: str, extra: list[str]) -> int:
     from streamlit.web import cli as stcli
 
     sys.argv = ["streamlit", "run", script, *extra]
-    E._theme_rerun_pending = False
+    E._theme_rerun_sessions.clear()
     if E._env_enabled():
         E.apply_theme_on_config_parse()
     return stcli.main()

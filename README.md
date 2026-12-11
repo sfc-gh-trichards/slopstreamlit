@@ -107,6 +107,17 @@ Caveats:
 - Fonts load from Google Fonts. Streamlit in Snowflake's content security policy will block the fonts and the JS, so you'll get something closer to `tasteful` there.
 - Rewriting a widget label changes its ID, so flipping slop on and off resets widgets that don't have a `key`.
 
+## Live demo
+
+`examples/demo/app.py` is an ordinary Streamlit dashboard that starts with `import streamlit as st`. Run it, then change that one line to `import slopstreamlit as st` and save. The open page turns into slop on its own (the folder's config sets `runOnSave`); if charts were already on screen, it reloads once a couple of seconds later so their axes redraw cleanly.
+
+```bash
+cd examples/demo
+streamlit run app.py
+```
+
+Going back to `import streamlit as st` needs a server restart: once slopstreamlit is imported, it stays patched into the running process.
+
 ## Development
 
 ```bash

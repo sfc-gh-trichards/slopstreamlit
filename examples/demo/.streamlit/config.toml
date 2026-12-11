@@ -1,0 +1,6 @@
+[server]
+# Save the file and the open page restyles itself; no "Rerun" click mid-demo.
+runOnSave = true
+
+[browser]
+gatherUsageStats = false

@@ -319,6 +319,33 @@
     else schedule();
   }, 700);
 
+  // Turning slop on mid-session (say, editing the import while the app is open) restyles Vega
+  // charts in place, and they keep axis-label widths measured in the old theme, so the labels
+  // poke out past the chart's left edge. A fresh page draws them right, so if that happened,
+  // reload once. The sessionStorage guard means it can't loop.
+  function clippedCharts() {
+    var svgs = document.querySelectorAll('[data-testid="stVegaLiteChart"] svg, [data-testid="stArrowVegaLiteChart"] svg');
+    for (var i = 0; i < svgs.length; i++) {
+      var left = svgs[i].getBoundingClientRect().left;
+      var labels = svgs[i].querySelectorAll(".role-axis-label text");
+      for (var j = 0; j < labels.length; j++) {
+        if (labels[j].getBoundingClientRect().left < left - 1) return true;
+      }
+    }
+    return false;
+  }
+  [2500, 5000].forEach(function (ms) {
+    var t = setTimeout(function () {
+      if (!S.running || !clippedCharts()) return;
+      var key = "slopstreamlit-reflow";
+      var last = Number(window.sessionStorage.getItem(key) || 0);
+      if (Date.now() - last < 30000) return;
+      window.sessionStorage.setItem(key, String(Date.now()));
+      window.location.reload();
+    }, ms);
+    S.cleanups.push(function () { clearTimeout(t); });
+  });
+
   function teardown() {
     if (!S.running) return;
     S.running = false;

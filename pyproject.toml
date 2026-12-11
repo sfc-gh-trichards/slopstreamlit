@@ -17,6 +17,9 @@ classifiers = [
 dependencies = ["streamlit>=1.52,<2"]
 
 [project.urls]
+Homepage = "https://github.com/sfc-gh-trichards/slopstreamlit"
+Source = "https://github.com/sfc-gh-trichards/slopstreamlit"
+Issues = "https://github.com/sfc-gh-trichards/slopstreamlit/issues"
 Inspiration = "https://slopstrap.mikelacher.com/"
 Streamlit = "https://github.com/streamlit/streamlit"
 
@@ -38,6 +41,9 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/slopstreamlit"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["docs/", "shots/", "demo/"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

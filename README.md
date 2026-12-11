@@ -9,6 +9,8 @@ pip install slopstreamlit
 slopstreamlit hello
 ```
 
+![The slopstreamlit showcase app](https://raw.githubusercontent.com/sfc-gh-trichards/slopstreamlit/main/docs/hello.png)
+
 ## The whole migration
 
 ```python
